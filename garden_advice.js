@@ -1,29 +1,39 @@
-// Prompted values to determine user input for desired season and plant type
+// Function to get gardening advice based on season
+function getSeasonAdvice(season) {
+  if (season === "summer") {
+    return "Water your plants regularly and provide some shade.\n";
+  } else if (season === "winter") {
+    return "Protect your plants from frost with covers.\n";
+  } else {
+    return "No advice for this season.\n";
+  }
+}
+
+// Function to get gardening advice based on plant type
+function getPlantAdvice(plantType) {
+  if (plantType === "flower") {
+    return "Use fertiliser to encourage blooms.";
+  } else if (plantType === "vegetable") {
+    return "Keep an eye out for pests!";
+  } else {
+    return "No advice for this type of plant.";
+  }
+}
+
+// Main function to generate complete gardening advice
+function generateGardeningAdvice(season, plantType) {
+  let advice = "";
+  advice += getSeasonAdvice(season);
+  advice += getPlantAdvice(plantType);
+  return advice;
+}
+
+// Prompted values to determine user input
 let season = prompt("Enter the season you would like to plant in:");
 let plantType = prompt("Enter the type of plant you would like to plant:");
 
-// Variable to hold gardening advice
-let advice = "";
-
-// Determine advice based on the season
-if (season === "summer") {
-  advice += "Water your plants regularly and provide some shade.\n";
-} else if (season === "winter") {
-  advice += "Protect your plants from frost with covers.\n";
-} else {
-  advice += "No advice for this season.\n";
-}
-
-// Determine advice based on the plant type
-if (plantType === "flower") {
-  advice += "Use fertiliser to encourage blooms.";
-} else if (plantType === "vegetable") {
-  advice += "Keep an eye out for pests!";
-} else {
-  advice += "No advice for this type of plant.";
-}
-
-// Log the generated advice to the console
+// Generate and log the advice
+let advice = generateGardeningAdvice(season, plantType);
 console.log(advice);
 
 // TODO: Examples of possible features to add:
